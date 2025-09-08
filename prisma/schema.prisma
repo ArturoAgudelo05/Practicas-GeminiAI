@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Message{
+  id  Int @id @default(autoincrement())
+  content String
+  role Role
+  createdAt DateTime @default(now())
+}
+
+model Info {
+  id  Int @id @default(autoincrement())
+  information String
+}
+
+enum Role {
+  USER
+  ASSISTANT
+}
